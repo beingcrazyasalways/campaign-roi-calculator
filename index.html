@@ -1,30 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marketing Campaign ROI Planner — Suryansh Thakur</title>
-<meta name="description" content="Plan marketing budgets across SEO, social, paid ads and email. Estimate leads, revenue, ROAS and break-even from your own inputs.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<title>The Trading Desk — Marketing Campaign ROI Planner | Suryansh Thakur</title>
+<meta name="description" content="Workshop No. 7 in The Builder's Atlas: plan marketing budgets across SEO, social, paid ads and email. Estimate leads, revenue, ROAS and break-even from your own inputs. Front-end demo — planning estimates only.">
+<script src="theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="parent-strip">
+  <div class="parent-strip-inner">
+    <span class="monogram" aria-hidden="true">
+      <svg viewBox="0 0 44 44" role="img" aria-label="ST compass monogram"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="14.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><path d="M22 5 L25 22 L22 39 L19 22 Z" fill="currentColor" opacity=".28"/><text x="22" y="27" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="13" font-weight="700">ST</text></svg>
+    </span>
+    <p class="parent-strip-text">Workshop No. 7 — a Suryansh Thakur build · Part of The Builder's Atlas</p>
+    <div class="parent-strip-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">◐ Theme</button>
+      <a class="parent-strip-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">← Back to the Atlas</a>
+    </div>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="wrap header-inner">
-    <div>
-      <p class="eyebrow">Portfolio Demo · Marketing Planning Tool</p>
-      <h1>Marketing Campaign <span class="grad">ROI Planner</span></h1>
+    <div class="masthead">
+      <p class="eyebrow"><span>Workshop No. 7 · The Trading Desk</span><span class="dateline">Front-end demo · Sample inputs · Runs locally</span></p>
+      <h1 class="stamp-in">Marketing Campaign <span class="grad">ROI Planner</span></h1>
       <p class="subtitle">Split budget across channels, estimate leads &amp; revenue, compare ROAS — and see what it takes to break even.</p>
-      <p class="disclaimer">⚠ Planning estimates only — actual results vary. Projections are calculated from the inputs you enter, not guarantees.</p>
+      <p class="disclaimer">⚠ Planning estimates only — actual results vary. Projections are calculated from the inputs you enter, not guarantees. Front-end demo — sample data, runs locally, no live APIs.</p>
     </div>
-    <a class="back-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/">← Back to Portfolio</a>
+    <a class="back-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">← Back to the Atlas</a>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>SEO / CONTENT</span><span>◆</span><span>SOCIAL MEDIA</span><span>◆</span><span>PAID ADS</span><span>◆</span><span>EMAIL MARKETING</span><span>◆</span><span>ROAS</span><span>◆</span><span>BREAK-EVEN</span><span>◆</span><span>PLANNING ESTIMATES ONLY</span><span>◆</span>
+      <span>SEO / CONTENT</span><span>◆</span><span>SOCIAL MEDIA</span><span>◆</span><span>PAID ADS</span><span>◆</span><span>EMAIL MARKETING</span><span>◆</span><span>ROAS</span><span>◆</span><span>BREAK-EVEN</span><span>◆</span><span>PLANNING ESTIMATES ONLY</span><span>◆</span>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="card totals-card">
-    <h2>📊 Plan Totals (Live)</h2>
+  <div class="route-divider" aria-hidden="true"><span>✦</span></div>
+
+  <section class="card totals-card ledger-card">
+    <div class="ledger-head"><h2>Plan Totals <span class="live-tag">(Live)</span></h2><span class="ledger-no">Ledger No. 07-A</span></div>
     <div id="totals" class="totals-grid"></div>
     <div class="actions">
       <button id="export-btn" class="btn primary">⬇ Export Summary (.txt)</button>
@@ -38,15 +63,17 @@
     <div id="channels" class="channels-grid"></div>
   </section>
 
+  <div class="route-divider" aria-hidden="true"><span>✦</span></div>
+
   <section class="card">
-    <h2>📈 Channel Comparison</h2>
+    <h2>Channel Comparison</h2>
     <p class="hint">Projected revenue and ROAS per channel (relative bars, live).</p>
     <div id="chart"></div>
   </section>
 
   <div class="two-col">
     <section class="card">
-      <h2>⚖️ Budget Allocation Helper</h2>
+      <h2>Budget Allocation Helper</h2>
       <p class="hint">Enter a total monthly budget, then auto-allocate proportional to each channel's ROAS (minimum 10% kept per channel).</p>
       <label>Total Monthly Budget (₹)<input type="number" id="total-budget-input" min="0" step="1000"></label>
       <button id="auto-allocate" class="btn primary full">Auto-Allocate by ROAS</button>
@@ -54,7 +81,7 @@
     </section>
 
     <section class="card">
-      <h2>💾 Scenarios</h2>
+      <h2>Scenarios</h2>
       <p class="hint">Save named plans in your browser (localStorage), then load or compare them.</p>
       <div class="scenario-save">
         <input type="text" id="scenario-name" placeholder="e.g. Aggressive Ads Plan">
@@ -65,6 +92,8 @@
       <div id="scenario-compare"></div>
     </section>
   </div>
+
+  <div class="route-divider" aria-hidden="true"><span>✦</span></div>
 
   <section class="card how">
     <h2>How the maths works</h2>
@@ -78,9 +107,25 @@
   </section>
 </main>
 
-<footer>
-  <p>Built by Suryansh Thakur · Estimation tool — projections depend on your inputs.</p>
+<footer class="parent-footer">
+  <div class="parent-footer-inner">
+    <p class="parent-footer-main">Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
+    <p class="parent-footer-sub">Estimation tool — projections depend on your inputs.</p>
+    <nav class="parent-footer-links" aria-label="Atlas links">
+      <a href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">← Back to the Atlas</a>
+      <a href="https://github.com/beingcrazyasalways/campaign-roi-calculator" rel="noopener noreferrer">GitHub repository</a>
+    </nav>
+    <div class="palette-dots" aria-label="Demo palette: Midnight Atlas and Daylight Atlas themes with Ledger Gold accent">
+      <span class="dot-bg" title="Background"></span>
+      <span class="dot-panel" title="Panel"></span>
+      <span class="dot-raised" title="Raised"></span>
+      <span class="dot-line" title="Hairline"></span>
+      <span class="dot-text" title="Text"></span>
+      <span class="dot-accent" title="Ledger Gold accent"></span>
+    </div>
+  </div>
 </footer>
+
 <script src="app.js"></script>
 </body>
 </html>

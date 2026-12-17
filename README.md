@@ -1,11 +1,32 @@
-# Marketing Campaign ROI Planner
+# Workshop No. 7 — The Trading Desk · Marketing Campaign ROI Planner
 
 A front-end planning tool that helps you split a monthly marketing budget across channels and estimate what it could return — leads, customers, revenue, ROAS, ROI, and break-even — before you spend.
 
+**Part of The Builder's Atlas** — Workshop No. 7 in Suryansh Thakur's portfolio atlas.
+**Portfolio:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects
 **Live demo:** https://beingcrazyasalways.github.io/campaign-roi-calculator/
-**Portfolio:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/
 
-> ⚠ **Honest note:** This is a planning/estimation tool. All projections are calculated from the inputs you enter (budget, CPC/CPL, conversion and close rates, deal value). They are estimates to support decisions, not guarantees of real campaign performance.
+> ⚠ **Honest note:** This is a planning/estimation tool. All projections are calculated from the inputs you enter (budget, CPC/CPL, conversion and close rates, deal value). They are estimates to support decisions, not guarantees of real campaign performance. Front-end demo — sample data, runs locally, no live APIs.
+
+## Workshop identity
+
+**The Trading Desk** — a finance broadsheet: hairline rules, a channel ticker strip, ledger-style tables and serif numerals (Newsreader), set on the Atlas's shared dark/light system.
+
+### Palette (dual theme)
+
+| Token | Midnight Atlas (dark, default) | Daylight Atlas (light) |
+|---|---|---|
+| Background | `#0B0C0E` Ink Black | `#FAF8F3` Paper |
+| Panel | `#141619` | `#FFFFFF` |
+| Raised | `#1C1F23` | `#F1EEE6` |
+| Hairline | `#2A2E33` | `#E2DED3` |
+| Text | `#EDE9E1` Bone | `#17181A` Ink |
+| Muted | `#9BA1A8` Ash | `#5C6268` Slate |
+| Accent | `#D4AF6A` Ledger Gold | `#8F7134` Ledger Gold (darkened for contrast) |
+
+Small gold text uses a darkened `--accent-strong` (`#7C6128`) in the light theme so body text stays ≥4.5:1; the Ledger Gold accent itself is unchanged for fills, rules and large numerals.
+
+Toggle with the **◐ Theme** button in the parent strip; the choice persists in `localStorage` (`atlas-theme`) and otherwise follows `prefers-color-scheme`. Fonts: Newsreader (display + numerals) + Inter (body/UI).
 
 ## What it does
 
@@ -23,13 +44,23 @@ Plan a monthly budget across four channels — SEO/Content, Social Media (organi
 - **Export:** download a `.txt` summary report of the current plan
 - **Indian number formatting:** ₹ values formatted with `toLocaleString('en-IN')` (e.g. ₹1,50,000)
 - **Safe maths:** pure calculation functions handle zero/empty inputs without NaN or Infinity
+- **Atlas family details:** parent strip/footer linking back to the portfolio, stamp-in title, press-down buttons, dashed route dividers, dual theme, fully responsive (360px phones to 2560px+ TVs), `prefers-reduced-motion` respected
 
 ## Tech
 
 - Vanilla HTML, CSS and JavaScript — no build step, no frameworks, no external APIs
-- Google Fonts: Space Grotesk (headings) + Inter (body)
-- Dark glass-card UI with amber/orange accent, fully responsive
+- Google Fonts: Newsreader + Inter
 - Calculation logic in `app.js` is exported for Node (`module.exports` guard) so it can be unit-tested
+- Security: meta CSP (`script-src 'self'` — no inline scripts; theme handling lives in external `theme-init.js`), no inline event handlers, user-entered scenario names are HTML-escaped before rendering, external links use `rel="noopener noreferrer"`
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Page structure: parent strip, broadsheet masthead, ledger totals, channel cards, footer |
+| `style.css` | Dual-theme variables, broadsheet/ledger styling, responsive breakpoints |
+| `app.js` | ROI calculations, channel UI, scenarios (localStorage), export |
+| `theme-init.js` | Theme initialisation + toggle (external for CSP) |
 
 ## How to run locally
 
@@ -53,4 +84,4 @@ Real results also depend on creative, targeting, landing pages, seasonality and 
 
 ---
 
-Built by **Suryansh Thakur** · Estimation tool — projections depend on your inputs.
+Built by **Suryansh Thakur** — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.
