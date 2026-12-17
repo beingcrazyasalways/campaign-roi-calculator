@@ -269,3 +269,19 @@ input:focus{border-color:var(--accent-strong)}
   .stamp-in,.ticker-track{animation:none}
   *,*::before,*::after{transition-duration:.01ms !important}
 }
+
+/* ---------- i18n (EN/JA) ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.lang-btn{min-height:44px;min-width:44px;padding:.45rem .8rem;background:transparent;color:var(--text);border:1px solid transparent;border-radius:999px;font:600 .85rem var(--sans);cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lang-btn:hover{border-color:var(--accent-strong)}
+html[data-lang="ja"] body{font-family:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif}
+html[data-lang="ja"]{--sans:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;--serif:"Newsreader","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif}
+html[data-lang="ja"] body,html[data-lang="ja"] h1,html[data-lang="ja"] h2,html[data-lang="ja"] h3{overflow-wrap:anywhere;word-break:normal;line-break:strict}
+html[data-lang="ja"] .subtitle,html[data-lang="ja"] .breakeven{font-style:normal}
+.mini-table{display:block;overflow-x:auto;max-width:100%}
+@media (max-width:540px){.lang-btn{padding:.45rem .6rem}.parent-strip-actions{gap:.6rem}}
+
+/* Fixed-size switcher + reserved space: no FOUC/layout shift on language change */
+.lang-switch{height:52px;flex:none}.lang-btn{height:44px;flex:none}
+#totals{min-height:7rem}#chart{min-height:9rem}#channels{min-height:12rem}

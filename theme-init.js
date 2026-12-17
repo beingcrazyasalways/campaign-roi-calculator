@@ -14,14 +14,34 @@
   } catch (e) { /* storage unavailable — keep dark default */ }
   document.documentElement.setAttribute('data-theme', theme);
 
+  /* Early language: ?lang= -> stored 'atlas-lang' -> navigator ja -> en.
+     Sets html lang/data-lang before first paint; i18n.js reads data-lang. */
+  var lang = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ja' || q === 'en') { lang = q; try { localStorage.setItem('atlas-lang', q); } catch (e) {} }
+    else {
+      var s = null; try { s = localStorage.getItem('atlas-lang'); } catch (e) {}
+      if (s === 'ja' || s === 'en') lang = s;
+      else if ((navigator.language || '').toLowerCase().indexOf('ja') === 0) lang = 'ja';
+    }
+  } catch (e) { /* keep en */ }
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
     function sync() {
       var light = document.documentElement.getAttribute('data-theme') === 'light';
       btn.setAttribute('aria-pressed', light ? 'true' : 'false');
-      btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      var ja = document.documentElement.getAttribute('data-lang') === 'ja';
+      var label = light ? 'Switch to dark theme' : 'Switch to light theme';
+      if (window.AtlasI18n) label = window.AtlasI18n.t(light ? 'common.themeToDark' : 'common.themeToLight');
+      else if (ja) label = light ? 'ダークテーマに切り替える' : 'ライトテーマに切り替える';
+      btn.setAttribute('aria-label', label);
     }
+    document.addEventListener('atlas:langchange', sync);
     btn.addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);

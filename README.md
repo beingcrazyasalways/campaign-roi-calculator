@@ -60,7 +60,8 @@ Plan a monthly budget across four channels — SEO/Content, Social Media (organi
 | `index.html` | Page structure: parent strip, broadsheet masthead, ledger totals, channel cards, footer |
 | `style.css` | Dual-theme variables, broadsheet/ledger styling, responsive breakpoints |
 | `app.js` | ROI calculations, channel UI, scenarios (localStorage), export |
-| `theme-init.js` | Theme initialisation + toggle (external for CSP) |
+| `theme-init.js` | Theme initialisation + toggle (external for CSP); also sets the early language (`?lang=` → stored choice → browser) |
+| `i18n.js` | EN/JA dictionaries + AtlasI18n runtime (language switcher, meta/JSON-LD localisation) |
 
 ## How to run locally
 
@@ -85,3 +86,9 @@ Real results also depend on creative, targeting, landing pages, seasonality and 
 ---
 
 Built by **Suryansh Thakur** — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.
+
+## Languages / 言語
+
+This demo is available in English and Japanese. Use the EN / 日本語 switcher in the top strip, or open it with `?lang=ja` (Japanese) / `?lang=en` (English); the choice is remembered in your browser. All labels, results, break-even insights, scenario comparison and the exported `.txt` summary follow the selected language, while ₹ amounts keep Indian (`en-IN`) formatting in both languages. Scenario names you type are your own data and are never translated. Planning estimates only — projections depend on your inputs.
+
+このデモは英語と日本語で利用できます。上部の EN／日本語 スイッチャーを使うか、`?lang=ja`（日本語）／`?lang=en`（英語）で開いてください。選択はブラウザに記憶されます。ラベル、結果、損益分岐点の表示、シナリオ比較、エクスポートされる `.txt` サマリーは選択した言語に従い、₹ 金額はどちらの言語でもインド式（`en-IN`）表記を維持します。入力したシナリオ名はご自身のデータであり、翻訳されません。計画用の推定値です — 予測は入力値に依存します。
