@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Campaign ROI Planner — Suryansh Thakur</title>
+<meta name="description" content="Plan marketing budgets across SEO, social, paid ads and email. Estimate leads, revenue, ROAS and break-even from your own inputs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <p class="eyebrow">Portfolio Demo · Marketing Planning Tool</p>
+      <h1>Marketing Campaign <span class="grad">ROI Planner</span></h1>
+      <p class="subtitle">Split budget across channels, estimate leads &amp; revenue, compare ROAS — and see what it takes to break even.</p>
+      <p class="disclaimer">⚠ Planning estimates only — actual results vary. Projections are calculated from the inputs you enter, not guarantees.</p>
+    </div>
+    <a class="back-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/">← Back to Portfolio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card totals-card">
+    <h2>📊 Plan Totals (Live)</h2>
+    <div id="totals" class="totals-grid"></div>
+    <div class="actions">
+      <button id="export-btn" class="btn primary">⬇ Export Summary (.txt)</button>
+      <button id="reset-btn" class="btn ghost">Reset to Defaults</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Channels</h2>
+    <p class="hint">Toggle each channel between <strong>CPC mode</strong> (CPC + conversion rate → leads) and <strong>Direct CPL</strong> (cost per lead). Everything recalculates live.</p>
+    <div id="channels" class="channels-grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>📈 Channel Comparison</h2>
+    <p class="hint">Projected revenue and ROAS per channel (relative bars, live).</p>
+    <div id="chart"></div>
+  </section>
+
+  <div class="two-col">
+    <section class="card">
+      <h2>⚖️ Budget Allocation Helper</h2>
+      <p class="hint">Enter a total monthly budget, then auto-allocate proportional to each channel's ROAS (minimum 10% kept per channel).</p>
+      <label>Total Monthly Budget (₹)<input type="number" id="total-budget-input" min="0" step="1000"></label>
+      <button id="auto-allocate" class="btn primary full">Auto-Allocate by ROAS</button>
+      <div id="alloc-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>💾 Scenarios</h2>
+      <p class="hint">Save named plans in your browser (localStorage), then load or compare them.</p>
+      <div class="scenario-save">
+        <input type="text" id="scenario-name" placeholder="e.g. Aggressive Ads Plan">
+        <button id="save-scenario" class="btn primary">Save Scenario</button>
+      </div>
+      <div id="scenario-list"></div>
+      <h3 class="subhead">Compare Saved Scenarios</h3>
+      <div id="scenario-compare"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How the maths works</h2>
+    <ul>
+      <li><strong>CPC mode:</strong> Clicks = Budget ÷ CPC → Leads = Clicks × Conversion Rate → Customers = Leads × Close Rate</li>
+      <li><strong>Direct CPL mode:</strong> Leads = Budget ÷ Cost Per Lead → Customers = Leads × Close Rate</li>
+      <li><strong>Revenue</strong> = Customers × Average Deal Value · <strong>ROAS</strong> = Revenue ÷ Budget · <strong>ROI</strong> = (Revenue − Budget) ÷ Budget</li>
+      <li><strong>Break-even</strong> = Budget ÷ Deal Value (rounded up to whole customers)</li>
+    </ul>
+    <p class="hint">Real campaigns also depend on creative, targeting, landing pages, seasonality and follow-up speed — treat these numbers as a planning starting point, then test with real spend.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built by Suryansh Thakur · Estimation tool — projections depend on your inputs.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
