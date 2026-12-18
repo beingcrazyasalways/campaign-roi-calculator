@@ -1,5 +1,12 @@
 # Workshop No. 7 — The Trading Desk · Marketing Campaign ROI Planner
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open%20now-E9A13B?style=flat-square)](https://beingcrazyasalways.github.io/campaign-roi-calculator/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) ![Last commit](https://img.shields.io/github/last-commit/beingcrazyasalways/campaign-roi-calculator?style=flat-square)
+
+**▶ Try it live:** https://beingcrazyasalways.github.io/campaign-roi-calculator/ — no install, runs in your browser.
+
+![Marketing Campaign ROI Planner screenshot](docs/screenshot.webp)
+
+
 A front-end planning tool that helps you split a monthly marketing budget across channels and estimate what it could return — leads, customers, revenue, ROAS, ROI, and break-even — before you spend.
 
 **Part of The Builder's Atlas** — Workshop No. 7 in Suryansh Thakur's portfolio atlas.
@@ -92,3 +99,14 @@ Built by **Suryansh Thakur** — front-end demo, runs entirely in your browser. 
 This demo is available in English and Japanese. Use the EN / 日本語 switcher in the top strip, or open it with `?lang=ja` (Japanese) / `?lang=en` (English); the choice is remembered in your browser. All labels, results, break-even insights, scenario comparison and the exported `.txt` summary follow the selected language, while ₹ amounts keep Indian (`en-IN`) formatting in both languages. Scenario names you type are your own data and are never translated. Planning estimates only — projections depend on your inputs.
 
 このデモは英語と日本語で利用できます。上部の EN／日本語 スイッチャーを使うか、`?lang=ja`（日本語）／`?lang=en`（英語）で開いてください。選択はブラウザに記憶されます。ラベル、結果、損益分岐点の表示、シナリオ比較、エクスポートされる `.txt` サマリーは選択した言語に従い、₹ 金額はどちらの言語でもインド式（`en-IN`）表記を維持します。入力したシナリオ名はご自身のデータであり、翻訳されません。計画用の推定値です — 予測は入力値に依存します。
+
+## Engineering notes
+
+- Each channel is projected independently (`projectChannel`) before totals are computed, so assumptions stay visible per channel.
+- Break-even is computed both exactly and rounded up to whole customers (`breakEvenExact`, `breakEvenCustomers`).
+- Budget allocation distributes spend by ROAS (`allocateByROAS`) rather than splitting evenly.
+- Money is formatted as INR with Indian digit grouping; scenarios can be saved and reloaded locally.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Built by [Suryansh Thakur](https://github.com/beingcrazyasalways) as part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/).
